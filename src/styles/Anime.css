@@ -2,6 +2,10 @@ a {
   text-decoration: none;
 }
 
+
+.backdrop__img--full {
+  background-image: url(../../public/backgound-car-anime.jpg);
+}
 .anime__main {
   padding: 12px;
 }
@@ -213,7 +217,6 @@ Skeleton Loading
   margin: 0 auto;
   width: 100%;
   height: 100%;
-  
 }
 
 @keyframes fadeIn {
@@ -241,11 +244,10 @@ Skeleton Loading
 
   #search {
     max-width: 1200px;
-    }
+  }
 }
 
 @media (max-width: 768px) {
-
   .anime__info--content {
     display: flex;
     flex-direction: column;
@@ -268,7 +270,6 @@ Skeleton Loading
     max-width: 600px;
   }
 }
-
 
 @media (max-width: 486px) {
   .anime__container {

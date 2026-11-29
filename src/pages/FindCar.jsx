@@ -4,10 +4,12 @@ import CarNav from "../components/CarNav";
 import Cars from "../components/Cars";
 import Search from "../components/Search";
 import Filter from "../components/Filter";
-import { AnimeData } from "../data/AnimeData";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Loading from "../components/Loading";
 import notfound from "/notfound.svg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight, faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { hasCachedCars } from "../data/CarsData";
 
 const FindCar = () => {
   const [searchParams] = useSearchParams();
@@ -15,10 +17,9 @@ const FindCar = () => {
   const [query, setQuery] = useState(initial);
   const [text, setText] = useState(initial);
   const [priceRange, setPriceRange] = useState("");
-  const [animeCount, setAnimeCount] = useState(0);
   const [carCount, setCarCount] = useState(0);
-  const [carLoading, setCarLoading] = useState(true);
-  const [animeLoading, setAnimeLoading] = useState(false);
+  const [carLoading, setCarLoading] = useState(!hasCachedCars);
+  const navigate = useNavigate();
 
   const handleReset = () => {
     setQuery("");
@@ -32,14 +33,12 @@ const FindCar = () => {
     value === "" ? handleReset() : setPriceRange(value);
 
   const showCars = carCount > 0;
-  const showAnime = animeCount > 0;
   const noResults =
     !carLoading &&
-    !animeLoading &&
-    ((query.trim() !== "" && carCount === 0 && animeCount === 0) ||
+    ((query.trim() !== "" && carCount === 0) ||
       (priceRange !== "" && carCount === 0));
+  const isLoading = carLoading;
 
-  const isLoading = carLoading || (!showCars && animeLoading);
   return (
     <>
       <CarNav>
@@ -69,29 +68,29 @@ const FindCar = () => {
           onLoadingChange={setCarLoading}
           showResults={showCars}
         />
-        {!priceRange && (
-          <AnimeData
-            animeQuery={query}
-            onResults={setAnimeCount}
-            onLoadingChange={setAnimeLoading}
-            showResults={!showCars && showAnime}
-          />
-        )}
         {noResults && (
           <div id="invalid__search" className="not__found">
             <img src={notfound} alt="not__found--img" />
             <h2 className="loading__text">No results found for "{query}"</h2>
             <h3 className="loading__text-sub">
-              Click below to reset, or search for another car/anime
+              Click below to reset, or search for another car
             </h3>
             <button className="reset__btn" onClick={handleReset}>
               Reset Search
             </button>
           </div>
         )}
-        {/* <div className="btn__container">
-          <button className="to__top--btn">Back to top ↑</button>
-        </div> */}
+        <div className="btn__container">
+          <button className="to__top--btn">
+            Back to top <FontAwesomeIcon icon={faArrowUp} />{" "}
+          </button>
+          <button
+            className="to__anime--btn"
+            onClick={() => navigate("/findanime")}
+          >
+            To Anime <FontAwesomeIcon icon={faArrowRight} />
+          </button>
+        </div>
       </section>
     </>
   );

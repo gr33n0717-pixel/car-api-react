@@ -1,0 +1,60 @@
+import React, { useState } from "react";
+import CarNav from "../components/CarNav";
+import Search from "../components/Search";
+import { AnimeData } from "../data/AnimeData";
+import { useSearchParams } from "react-router-dom";
+import Loading from "../components/Loading";
+import "../styles/Anime.css";
+
+
+const FindAnime = () => {
+  const [searchParams] = useSearchParams();
+  const initial = searchParams.get("search") ?? "";
+
+  const [query, setQuery] = useState(initial);
+  const [text, setText] = useState(initial);
+  const [animeCount, setAnimeCount] = useState(false);
+  const [animeLoading, setAnimeLoading] = useState(false);
+
+  const handleReset = () => {
+    setQuery("");
+    setText("");
+  };
+
+  const handleSearch = (value) =>
+    value === "" ? handleReset() : setQuery(value);
+
+  return (
+    <>
+      <CarNav>
+        <div className="browse__cars">
+          <h1>Browse Anime</h1>
+          <div className="input__wrap">
+            <Search
+              onSearch={handleSearch}
+              text={text}
+              onTextChange={setText}
+            />
+          </div>
+        </div>
+      </CarNav>
+
+      <section id="search">
+        <h1 className="search__results">
+          Search results for: <span className="purple">{query}</span>
+        </h1>
+
+        {animeLoading && <Loading message="Searching for anime" />}
+
+        <AnimeData
+          animeQuery={query}
+          onResults={setAnimeCount}
+          onLoadingChange={setAnimeLoading}
+          showResults={animeCount}
+        />
+      </section>
+    </>
+  );
+};
+
+export default FindAnime;

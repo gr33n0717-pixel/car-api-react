@@ -11,8 +11,7 @@ const CarInfo = () => {
   const [loading, setLoading] = useState(true);
   const listRef = useRef(null);
   const [recommended, setRecommended] = useState([]);
-  const navigate = useNavigate()
-  
+  const navigate = useNavigate();
 
   const scrollLeft = () => {
     listRef.current.scrollBy({
@@ -33,8 +32,8 @@ const CarInfo = () => {
       setCar(cars.find((c) => String(c.id) === id));
       setLoading(false);
       const others = cars.filter((c) => String(c.id) !== id);
-      const shuffled = [...others].sort(() => Math.random() - .5)
-      setRecommended(shuffled.slice(0, 4))
+      const shuffled = [...others].sort(() => Math.random() - 0.5);
+      setRecommended(shuffled.slice(0, 4));
     }
     setLoading(true);
     loadCar();
@@ -44,10 +43,10 @@ const CarInfo = () => {
 
   return (
     <>
-      <img className="car__backdrop" src="/backgound-car.jpg" />
-        <button onClick={() => navigate(-1)} className="back__cars">
-          <FontAwesomeIcon icon={faArrowLeft} />
-        </button>
+      <div className="backdrop__img backdrop__img--full"></div>
+      <button onClick={() => navigate(-1)} className="back__cars">
+        <FontAwesomeIcon icon={faArrowLeft} />
+      </button>
       <div className="car__info--wrapper">
         {!loading ? (
           <>
@@ -123,7 +122,6 @@ const CarInfo = () => {
       ) : (
         <>
           <div className="recommended__cars--container">
-            
             <div className="recommended__cars">
               <div className="skeleton skeleton__recommended--text"></div>
               <div className="recommended__cars--row">

@@ -31,7 +31,7 @@ const CarNav = ({ children }) => {
           <div className="nav__links">
             <CarMenu />
           </div>
-          <div className="carpark__img"></div>
+          <div className="backdrop__img"></div>
         </div>
         {children}
       </div>

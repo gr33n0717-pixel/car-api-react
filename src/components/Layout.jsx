@@ -16,10 +16,9 @@ const Layout = () => {
   function handleSearch(e) {
     e.preventDefault();
     const query = search.trim();
+    if (!query) return;
     setLoading(true);
-    navigate(
-      query ? `/findcar?search=${encodeURIComponent(query)}` : "/findcar",
-    );
+    navigate(`/findcar?search=${encodeURIComponent(query)}`);
   }
 
   return (

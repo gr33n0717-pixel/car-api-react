@@ -92,7 +92,7 @@ p {
   padding: 0 0 12px 12px;
 }
 
-.to__top--btn {
+.to__top--btn, .to__anime--btn {
   background-color: #ff328ed0;
   max-width: 120px;
   font-size: 18px;
@@ -106,7 +106,7 @@ p {
   position: relative;
 }
 
-.to__top--btn:hover {
+.to__top--btn:hover .to__anime--btn {
   scale: 1.1;
   box-shadow: 0px 0px 10px 2px #ff0073d3;
 }

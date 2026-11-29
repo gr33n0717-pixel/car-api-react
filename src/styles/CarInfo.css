@@ -1,3 +1,9 @@
+
+
+.backdrop__img--full {
+  background-image: url(../../public/backgound-car-anime.jpg);
+}
+
 .car__info--wrapper {
   border: 1px solid;
   max-width: 600px;
@@ -42,19 +48,6 @@
   color: #ff328e;
 }
 
-.car__backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-size: cover;
-  background-position: center;
-  filter: blur(20px) brightness(0.5);
-  transform: scale(1.1);
-  margin: 0 auto;
-  width: 100%;
-  height: 100%;
-}
-
 .car__details--card {
   display: flex;
   flex-direction: column;
@@ -63,24 +56,10 @@
 .recommended__cars--container {
   padding: 12px;
   color: white;
-  background: linear-gradient(-45deg, #c5266e, #8830c2, #ff328e);
-  animation: gradient 12s ease-in-out infinite;
   background-size: 400% 400%;
   margin-top: 1rem;
   width: 100%;
   height: auto;
-}
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 .recommended__cars {
@@ -132,7 +111,7 @@
 
 .recommended__title {
   margin: 0;
-  color: rgb(255, 0, 149);
+  color: white;
   font-weight: 800;
   font-size: 26px;
   text-align: center;
@@ -238,7 +217,6 @@
 /* PHONES */
 
 @media (max-width: 486px) {
-
   .next__btn {
     display: none;
   }

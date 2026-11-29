@@ -106,7 +106,7 @@ input {
   width: 100%;
 }
 
-.carpark__img {
+.backdrop__img {
   background-image:
     linear-gradient(
       to bottom,
@@ -116,9 +116,9 @@ input {
       white 100%
     ),
     linear-gradient(rgba(41, 25, 71, 0.83), rgba(41, 25, 71, 0.83)),
-    url(https://dev.d24jig8s1lr7n9.amplifyapp.com/img/carpark.8742e246.jpeg);
+    url(../../public/backgound-car-anime.jpg);
   background-repeat: no-repeat;
-  background-position: 50%;
+  background-position: 25%;
   background-size: cover;
   background-attachment: fixed;
   width: 100%;
