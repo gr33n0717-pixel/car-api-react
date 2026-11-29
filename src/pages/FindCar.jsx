@@ -81,13 +81,10 @@ const FindCar = () => {
           </div>
         )}
         <div className="btn__container">
-          <button className="to__top--btn">
+          <button>
             Back to top <FontAwesomeIcon icon={faArrowUp} />{" "}
           </button>
-          <button
-            className="to__anime--btn"
-            onClick={() => navigate("/findanime")}
-          >
+          <button onClick={() => navigate("/findanime")}>
             To Anime <FontAwesomeIcon icon={faArrowRight} />
           </button>
         </div>

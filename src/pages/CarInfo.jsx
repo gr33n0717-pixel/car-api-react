@@ -46,6 +46,7 @@ const CarInfo = () => {
       <div className="backdrop__img backdrop__img--full"></div>
       <button onClick={() => navigate(-1)} className="back__cars">
         <FontAwesomeIcon icon={faArrowLeft} />
+        Back
       </button>
       <div className="car__info--wrapper">
         {!loading ? (

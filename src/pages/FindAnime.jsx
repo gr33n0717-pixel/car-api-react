@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CarNav from "../components/CarNav";
 import Search from "../components/Search";
 import { AnimeData } from "../data/AnimeData";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Loading from "../components/Loading";
 import "../styles/Anime.css";
 
@@ -10,11 +10,12 @@ import "../styles/Anime.css";
 const FindAnime = () => {
   const [searchParams] = useSearchParams();
   const initial = searchParams.get("search") ?? "";
-
   const [query, setQuery] = useState(initial);
   const [text, setText] = useState(initial);
   const [animeCount, setAnimeCount] = useState(false);
   const [animeLoading, setAnimeLoading] = useState(false);
+
+  const navigate = useNavigate()
 
   const handleReset = () => {
     setQuery("");
@@ -53,6 +54,7 @@ const FindAnime = () => {
           showResults={animeCount}
         />
       </section>
+      <button onClick={() => navigate('/findcar')}>Back to cars</button>
     </>
   );
 };

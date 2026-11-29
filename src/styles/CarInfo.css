@@ -1,9 +1,4 @@
 
-
-.backdrop__img--full {
-  background-image: url(../../public/backgound-car-anime.jpg);
-}
-
 .car__info--wrapper {
   border: 1px solid;
   max-width: 600px;
@@ -43,9 +38,11 @@
   border: none;
   color: rgb(255, 253, 253);
   transition: all 300ms ease-in-out;
+  margin: 1em;
 }
 .back__cars:hover {
   color: #ff328e;
+  box-shadow: none;
 }
 
 .car__details--card {
@@ -132,6 +129,7 @@
 
 .next__btn:hover {
   color: #f1006d;
+  box-shadow: none;
 }
 
 /* Skeleton loading */

@@ -358,6 +358,7 @@ Car Card
 
 .car__details h2 {
   color: #6030b1;
+  font-size: 20px;
 }
 
 .car__img {
@@ -367,7 +368,7 @@ Car Card
 }
 
 .car:hover {
-  scale: 1.1;
+  scale: 1.04;
   box-shadow: 0px 0px 10px 5px #ff328f;
 }
 

@@ -4,8 +4,19 @@ a {
 
 
 .backdrop__img--full {
-  background-image: url(../../public/backgound-car-anime.jpg);
+  background-image:
+    linear-gradient(
+      transparent 100%
+      ),
+      linear-gradient(rgba(35, 34, 36, 0.815)),
+    url(../../public/backgound-car-anime.jpg);
+    filter: blur(5px);
+    background-position: center;
+    position: absolute;
+    height: 200vh;
 }
+
+
 .anime__main {
   padding: 12px;
 }
@@ -67,6 +78,7 @@ h3 {
 
 .back__btn:hover {
   color: #ff328e;
+  box-shadow: none;
 }
 
 .anime__info--container {

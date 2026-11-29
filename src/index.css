@@ -85,14 +85,16 @@ p {
 }
 
 .btn__container {
+  display: flex;
   width: 100%;
   max-width: 1160px;
   margin: 0 auto;
   margin-top: 2em;
   padding: 0 0 12px 12px;
+  justify-content: space-between;
 }
 
-.to__top--btn, .to__anime--btn {
+button {
   background-color: #ff328ed0;
   max-width: 120px;
   font-size: 18px;
@@ -106,7 +108,23 @@ p {
   position: relative;
 }
 
-.to__top--btn:hover .to__anime--btn {
+button:hover {
   scale: 1.1;
   box-shadow: 0px 0px 10px 2px #ff0073d3;
+}
+
+
+.back__cars {
+  text-decoration: None;
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: rgb(255, 253, 253);
+  transition: all 300ms ease-in-out;
+  margin: 1em;
+}
+.back__cars:hover {
+  color: #ff328e;
+  box-shadow: none;
 }
