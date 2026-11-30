@@ -38,6 +38,7 @@ const FindAnime = () => {
             />
           </div>
         </div>
+        <div className="backdrop__img anime__backdrop"></div>
       </CarNav>
 
       <section id="search">

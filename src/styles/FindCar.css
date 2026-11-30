@@ -116,9 +116,9 @@ input {
       white 100%
     ),
     linear-gradient(rgba(41, 25, 71, 0.83), rgba(41, 25, 71, 0.83)),
-    url(../../public/backgound-car-anime.jpg);
+    url(https://dev.d24jig8s1lr7n9.amplifyapp.com/img/carpark.8742e246.jpeg);
   background-repeat: no-repeat;
-  background-position: 25%;
+  background-position: center;
   background-size: cover;
   background-attachment: fixed;
   width: 100%;
