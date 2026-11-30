@@ -13,19 +13,6 @@ const CarInfo = () => {
   const [recommended, setRecommended] = useState([]);
   const navigate = useNavigate();
 
-  const scrollLeft = () => {
-    listRef.current.scrollBy({
-      left: -listRef.current.clientWidth,
-      behavior: "smooth",
-    });
-  };
-  const scrollRight = () => {
-    listRef.current.scrollBy({
-      left: listRef.current.clientWidth,
-      behavior: "smooth",
-    });
-  };
-
   useEffect(() => {
     async function loadCar() {
       const cars = await getCars();
@@ -43,106 +30,29 @@ const CarInfo = () => {
 
   return (
     <>
-      <div className="backdrop__img backdrop__img--full"></div>
-      <button onClick={() => navigate(-1)} className="back__cars">
-        <FontAwesomeIcon icon={faArrowLeft} />
-        Back
-      </button>
-      <div className="car__info--wrapper">
-        {!loading ? (
-          <>
-            <img className="car__img" src={car.url} alt={car.title} />
-            <div className="car__info--container">
-              <div className="car__details--card">
-                <h2>{car.title}</h2>
-                <p>
-                  <i className="fa-solid fa-gauge-high"></i>
-                  {car.mileage} miles
-                </p>
-                <p>
-                  <i className="fa-solid fa-car"></i>
-                  {car.type}
-                </p>
-                <p>
-                  <i className="fa-solid fa-gears"></i>
-                  {car.transmission}
-                </p>
-                <p>{car.description}</p>
-                <p>
-                  <span>Price: ${car.price.toLocaleString()}</span>
-                </p>
-              </div>
+    <div className="backdrop__img--car"></div>
+      <div className="car__main">
+        <div className="car__info--container">
+          <button onClick={() => navigate(-1)} className="back__cars">
+            <FontAwesomeIcon icon={faArrowLeft} />
+            Back
+          </button>
+          <div className="car__info--content">
+            <div className="car__info--wrapper">
+              <img className="car__poster--img" src={car.url} alt="" />
             </div>
-          </>
-        ) : (
-          <>
-            <div className="car__img skeleton skeleton__img"></div>
-            <div className="car__info--container">
-              <div className="car__details--card">
-                <div className="skeleton skeleton__title"></div>
-                <div className="skeleton skeleton__line"></div>
-                <div className="skeleton skeleton__line"></div>
-                <div className="skeleton skeleton__line"></div>
-                <div className="skeleton skeleton__text"></div>
-                <div className="skeleton skeleton__line"></div>
-              </div>
-            </div>
-          </>
-        )}
+          </div>
+        </div>
+
+        {/* <div className="recommended__cars--list" ref={listRef}>
+        {recommended.map((rec) => (
+          <Link key={rec.id} to={`/carinfo/${rec.id}`}>
+            <img className="recommended__img" src={rec.url} alt="" />
+            <h3 className="recommended__title">{rec.title}</h3>
+          </Link>
+        ))}
+      </div> */}
       </div>
-
-      {!loading ? (
-        <>
-          <div className="recommended__cars--container">
-            <div className="recommended__cars">
-              <strong className="recommended__text">
-                Cars you may also like!
-              </strong>
-
-              <div className="recommended__cars--row">
-                <button className="next__btn" onClick={scrollLeft}>
-                  <FontAwesomeIcon icon={faArrowLeft} />
-                </button>
-
-                <div className="recommended__cars--list" ref={listRef}>
-                  {recommended.map((rec) => (
-                    <Link key={rec.id} to={`/carinfo/${rec.id}`}>
-                      <img className="recommended__img" src={rec.url} alt="" />
-                      <h3 className="recommended__title">{rec.title}</h3>
-                    </Link>
-                  ))}
-                </div>
-
-                <button className="next__btn" onClick={scrollRight}>
-                  <FontAwesomeIcon icon={faArrowRight} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="recommended__cars--container">
-            <div className="recommended__cars">
-              <div className="skeleton skeleton__recommended--text"></div>
-              <div className="recommended__cars--row">
-                <button className="next__btn">
-                  <FontAwesomeIcon icon={faArrowLeft} />
-                </button>
-
-                <div className="recommended__cars--list">
-                  <div className="skeleton recommended__car--img"></div>
-                  <div className="skeleton recommended__car--img"></div>
-                </div>
-
-                <button className="next__btn">
-                  <FontAwesomeIcon icon={faArrowRight} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
     </>
   );
 };

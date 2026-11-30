@@ -1,33 +1,28 @@
-
-.car__info--wrapper {
-  border: 1px solid;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 12px;
-  color: white;
-  border-radius: 15px;
+.car__main {
+  padding: 26px;
+  position: relative;
+  z-index: 1;
 }
 
-.car__info--wrapper img {
-  width: 100%;
-  height: auto;
-  padding-bottom: 16px;
+.backdrop__img--car {
+  background-image: url(https://dev.d24jig8s1lr7n9.amplifyapp.com/img/carpark.8742e246.jpeg);
+  background-size:cover ;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  inset: 0;
+  position: fixed;
 }
 
 .car__info--container {
-  border: 1px solid;
-  padding: 12px;
+  max-width: 1280px;
+  margin: 0 auto;
+  margin-top: 3.5%;
 }
 
-.car__info--container p {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-}
-
-.car__info img {
-  border-bottom: 4px solid;
-  padding-bottom: 12px;
+.car__poster--img {
+  border-radius: 50px;
+  height: 400px;
 }
 
 .back__cars {
@@ -36,100 +31,27 @@
   cursor: pointer;
   background: none;
   border: none;
-  color: rgb(255, 253, 253);
+  color: rgb(0, 0, 0);
   transition: all 300ms ease-in-out;
-  margin: 1em;
+  outline: none;
+
 }
+
 .back__cars:hover {
   color: #ff328e;
   box-shadow: none;
-}
-
-.car__details--card {
-  display: flex;
-  flex-direction: column;
-}
-
-.recommended__cars--container {
-  padding: 12px;
-  color: white;
-  background-size: 400% 400%;
-  margin-top: 1rem;
-  width: 100%;
-  height: auto;
-}
-
-.recommended__cars {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-}
-
-.recommended__text {
-  padding: 12px;
-}
-
-.recommended__cars--row {
-  display: flex;
-  align-items: center;
-  width: 100%;
+  scale: none;
 }
 
 .recommended__cars--list {
-  display: flex;
-  flex-direction: row;
-  overflow: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: red;
   align-items: center;
-  gap: 30px;
-  width: 100%;
-  scrollbar-width: none;
-}
-
-.recommended__cars--list a {
-  width: 100%;
-  flex: 1 0 calc(50% - 16px);
-  border-radius: 50px;
 }
 
 .recommended__img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  border-radius: 20px;
-  transition: all 300ms ease-in-out;
-}
-
-.recommended__car--img {
-  flex: 0 0 calc(50% - 15px);
-  aspect-ratio: 640 / 330;
   border-radius: 50px;
-}
-
-.recommended__title {
-  margin: 0;
-  color: white;
-  font-weight: 800;
-  font-size: 26px;
-  text-align: center;
-}
-
-.next__btn {
-  max-height: 40px;
-  cursor: pointer;
-  border: none;
-  color: white;
-  background: transparent;
-  font-size: 32px;
-  transition: all 300ms ease-in-out;
-  flex-shrink: 0;
-  margin-right: 1rem;
-  margin-left: 1rem;
-}
-
-.next__btn:hover {
-  color: #f1006d;
-  box-shadow: none;
 }
 
 /* Skeleton loading */
@@ -166,79 +88,17 @@
 
 /* DESKTOPS */
 @media (max-width: 1200px) {
-  .car__info--wrapper {
-    margin: 2rem;
-    display: flex;
-    max-width: 100%;
-    flex-direction: column;
-  }
-
-  .car__info--wrapper img {
-    padding: 0 0 10px 0;
-    max-width: 100%;
-  }
-
-  .car__details--card p,
-  h2 {
-    font-size: 26px;
-  }
-  .recommended__cars--list {
-    overflow: hidden;
-  }
 }
 
 /* TABLETS */
 
 @media (max-width: 768px) {
-  .recommended__car--img {
-    height: 200px;
-    aspect-ratio: auto;
-  }
-
-  .recommended__cars--container {
-    min-height: 384px;
-  }
-
-  .recommended__img {
-    height: 200px;
-  }
-
-  .recommended__title {
-    font-size: 20px;
-  }
-
-  .car__details--card p:nth-child(5) {
-    display: none;
-  }
 }
 
 /* PHONES */
 
 @media (max-width: 486px) {
-  .next__btn {
-    display: none;
-  }
-
-  .car__details--card p:nth-child(5) {
-    display: none;
-  }
-
-  .recommended__cars--container {
-    overflow-y: hidden;
-    margin-top: 4rem;
-    height: 30vh;
-  }
-
   .back__cars {
-    margin-top: 1rem;
     font-size: 30px;
-  }
-
-  .recommended__cars {
-    margin-top: 1.5em;
-  }
-
-  .recommended__cars--list {
-    overflow: auto;
   }
 }
