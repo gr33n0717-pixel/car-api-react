@@ -44,14 +44,14 @@ const CarInfo = () => {
           </div>
         </div>
 
-        {/* <div className="recommended__cars--list" ref={listRef}>
+        <div className="recommended__cars--list" ref={listRef}>
         {recommended.map((rec) => (
           <Link key={rec.id} to={`/carinfo/${rec.id}`}>
             <img className="recommended__img" src={rec.url} alt="" />
             <h3 className="recommended__title">{rec.title}</h3>
           </Link>
         ))}
-      </div> */}
+      </div>
       </div>
     </>
   );

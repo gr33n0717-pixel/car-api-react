@@ -3,7 +3,7 @@ a {
 }
 
 .backdrop__img--full {
-  background-image: url(../../public/backgound-car-anime.jpg);
+  background-image: url(/backgound-car-anime.jpg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
