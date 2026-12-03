@@ -1,33 +1,52 @@
+.car__info--content h3,
+.car__poster--img h3 {
+  font-style: initial;
+}
+
 .car__main {
   padding: 26px;
   position: relative;
   z-index: 1;
-}
-
-.backdrop__img--car {
-  background-image:
-    linear-gradient(rgba(41, 25, 71, 0.83), rgba(41, 25, 71, 0.83)),
-    url(https://dev.d24jig8s1lr7n9.amplifyapp.com/img/carpark.8742e246.jpeg);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  z-index: -1;
-  inset: 0;
-  position: fixed;
+  max-width: 1280px;
+  margin: 0 auto;
+  height: 100vh;
 }
 
 .car__info--container {
-  max-width: 1280px;
-  margin: 0 auto;
-  background-color: #ff328eb3;
   border-radius: 50px;
-
+  box-shadow: 0px 0px 12px 6px rgba(0, 0, 0, 0.15);
+  position: relative;
+  display: flex;
+  height: 60%;
+  align-items: center;
 }
 
+
+
 .car__poster--img {
-  border-radius: 50px;
-  padding: 24px;
   aspect-ratio: 16/9;
+  margin: 2rem 0 0 2rem;
+  width: 100%;
+}
+
+.car__poster--img img {
+  border-radius: 15px;
+  object-fit: cover;
+  height: 100%;
+  width: 100%;
+}
+
+.car__info--content {
+  display: flex;
+  flex-direction: column;
+  margin-left: 4rem;
+  text-align: center;
+  font-size: 18px;
+}
+
+.car__info--content h3,
+.car__poster--img h3 {
+  font-style: initial;
 }
 
 .back__cars {
@@ -39,6 +58,9 @@
   color: rgb(0, 0, 0);
   transition: all 300ms ease-in-out;
   outline: none;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .back__cars:hover {
@@ -49,9 +71,9 @@
 
 .recommended__cars--list {
   display: flex;
-  justify-content: space-between;
   position: relative;
   top: 100px;
+  gap: 40px;
 }
 
 .recommended__img {
@@ -59,14 +81,18 @@
 }
 
 .recommended__cars--list img {
-  width: 280px;        
+  width: 280px;
   aspect-ratio: 16/9;
-  object-fit: cover;   
+  object-fit: cover;
   display: block;
 }
 
+.recommended__cars--list img:hover {
+  color: #ff328e;
+}
+
 .recommended__title {
-  color: white;
+  color: rgb(0, 0, 0);
   text-align: center;
 }
 

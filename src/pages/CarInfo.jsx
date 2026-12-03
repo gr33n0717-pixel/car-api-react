@@ -7,7 +7,7 @@ import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 
 const CarInfo = () => {
   const { id } = useParams();
-  const [car, setCar] = useState([]);
+  const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
   const listRef = useRef(null);
   const [recommended, setRecommended] = useState([]);
@@ -26,32 +26,39 @@ const CarInfo = () => {
     loadCar();
   }, [id]);
 
-  if (!loading && !car) return <p>Car not found</p>;
+  if (loading) return <p>Loading...</p>;
+
+  if (!car) return <p>Car not found</p>;
 
   return (
     <>
-    <div className="backdrop__img--car"></div>
+      <div className="backdrop__img--car"></div>
       <div className="car__main">
         <div className="car__info--container">
-          <button onClick={() => navigate(-1)} className="back__cars">
+          <button onClick={() => navigate('/findcar')} className="back__cars">
             <FontAwesomeIcon icon={faArrowLeft} />
             Back
           </button>
+          <div className="car__poster--img">
+            <img src={car.url} alt="" />
+            <h3>{car.title}</h3>
+          </div>
           <div className="car__info--content">
-            <div className="car__info--wrapper">
-              <img className="car__poster--img" src={car.url} alt="" />
-            </div>
+            <h3>
+              ${car.price.toLocaleString()} or ${car.monthlyPayment.toLocaleString()} / Monthly
+            </h3>
+            <p>{car.feat}</p>
           </div>
         </div>
 
         <div className="recommended__cars--list" ref={listRef}>
-        {recommended.map((rec) => (
-          <Link key={rec.id} to={`/carinfo/${rec.id}`}>
-            <img className="recommended__img" src={rec.url} alt="" />
-            <h3 className="recommended__title">{rec.title}</h3>
-          </Link>
-        ))}
-      </div>
+          {recommended.map((rec) => (
+            <Link key={rec.id} to={`/carinfo/${rec.id}`}>
+              <img className="recommended__img" src={rec.url} alt="" />
+              <h3 className="recommended__title">{rec.title}</h3>
+            </Link>
+          ))}
+        </div>
       </div>
     </>
   );
