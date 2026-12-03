@@ -36,12 +36,6 @@ export const AnimeData = ({
   }
 
   useEffect(() => {
-    if (animeQuery === "") {
-      setGetAnime([]);
-      onResults(0);
-      onLoadingChange(false);
-      return;
-    }
     fetchAnime();
   }, [animeQuery]);
 

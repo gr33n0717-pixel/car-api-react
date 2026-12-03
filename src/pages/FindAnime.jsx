@@ -10,9 +10,10 @@ import "../styles/Anime.css";
 const FindAnime = () => {
   const [searchParams] = useSearchParams();
   const initial = searchParams.get("search") ?? "";
+
   const [query, setQuery] = useState(initial);
   const [text, setText] = useState(initial);
-  const [animeCount, setAnimeCount] = useState(false);
+  const [animeCount, setAnimeCount] = useState(0);
   const [animeLoading, setAnimeLoading] = useState(false);
 
   const navigate = useNavigate()
@@ -54,8 +55,8 @@ const FindAnime = () => {
           onLoadingChange={setAnimeLoading}
           showResults={animeCount}
         />
-      </section>
       <button onClick={() => navigate('/findcar')}>Back to cars</button>
+      </section>
     </>
   );
 };

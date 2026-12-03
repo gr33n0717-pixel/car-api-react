@@ -35,9 +35,9 @@ const CarInfo = () => {
       <div className="backdrop__img--car"></div>
       <div className="car__main">
         <div className="car__info--container">
-          <button onClick={() => navigate('/findcar')} className="back__cars">
+          <button onClick={() => navigate("/findcar")} className="back__cars">
             <FontAwesomeIcon icon={faArrowLeft} />
-            Back
+            Search
           </button>
           <div className="car__poster--img">
             <img src={car.url} alt="" />
@@ -45,9 +45,25 @@ const CarInfo = () => {
           </div>
           <div className="car__info--content">
             <h3>
-              ${car.price.toLocaleString()} or ${car.monthlyPayment.toLocaleString()} / Monthly
+              ${car.price.toLocaleString()} or $
+              {car.monthlyPayment.toLocaleString()} / Monthly
             </h3>
-            <p>{car.feat}</p>
+            <ul>
+              {car.feat.map((feature, index) => (
+                <li key={index}>{feature}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="car__nav">
+            <button onClick={() => navigate(-1)} className="prev__car">
+              <FontAwesomeIcon icon={faArrowLeft} />
+              Prev Car
+            </button>
+            <button onClick={() => navigate(+1)} className="last__car">
+              Last Car
+              <FontAwesomeIcon icon={faArrowRight} />
+            </button>
           </div>
         </div>
 
