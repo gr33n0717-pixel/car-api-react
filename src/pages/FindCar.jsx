@@ -6,7 +6,7 @@ import Search from "../components/Search";
 import Filter from "../components/Filter";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import Loading from "../components/Loading";
-import notfound from "/notfound.svg";
+import notfound from "../../assets/notfound.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { hasCachedCars } from "../data/CarsData";

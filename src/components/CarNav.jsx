@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faX } from "@fortawesome/free-solid-svg-icons";
 import CarMenu from "./CarMenu";
+import logo from '../../assets/blinker-white.png'
 
 const CarNav = ({ children }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,7 +13,7 @@ const CarNav = ({ children }) => {
       <div className="nav__menu--wrapper">
         <div className="nav__content--wrapper">
           <Link to="/" className="logo">
-            <img src="/blinker__white.png" alt="logo" />
+            <img src={logo} alt="logo" />
           </Link>
           <button
             className={menuOpen ? "close__menu--car" : "menu__btn"}

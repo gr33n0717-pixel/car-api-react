@@ -3,6 +3,8 @@ import "../styles/Nav.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars, faX } from "@fortawesome/free-solid-svg-icons";
 import LayoutMenu from "./LayoutMenu";
+import logo from '../../assets/blinker-icon.png'
+
 
 const Nav = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -11,7 +13,7 @@ const Nav = () => {
     <header className="navbar__home">
       <div className="nav__content--wrapper--home">
         <div className="logo">
-          <img src="/blinker-icon.png" alt="logo" />
+          <img src={logo} alt="logo" />
         </div>
         <button
           className={`drop-down_menu ${menuOpen ? "close__menu" : "menu__btn--home"}`}

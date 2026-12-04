@@ -1,5 +1,32 @@
 let cachedCars = null;
 
+import car1 from '../../assets/toyota-1.jfif'
+import car2 from '../../assets/toyota-2.jfif'
+import car3 from '../../assets/toyota-3.jfif'
+import car4 from '../../assets/toyota-4.jfif'
+import car5 from '../../assets/toyota-5.jfif'
+import car6 from '../../assets/toyota-6.jfif'
+import car7 from '../../assets/honda-1.jfif'
+import car8 from '../../assets/honda-2.jfif'
+import car9 from '../../assets/honda-3.jfif'
+import car10 from '../../assets/honda-4.jfif'
+import car11 from '../../assets/honda-5.jfif'
+import car12 from '../../assets/honda-6.jfif'
+import car13 from '../../assets/acura-1.jfif'
+import car14 from '../../assets/acura-2.png'
+import car15 from '../../assets/acura-3.jfif'
+import car16 from '../../assets/acura-4.jpg'
+import car17 from '../../assets/acura-5.jfif'
+import car18 from '../../assets/acura-6.jfif'
+import car19 from '../../assets/lexus-1.jfif'
+import car20 from '../../assets/lexus-2.jfif'
+import car21 from '../../assets/lexus-3.jfif'
+import car22 from '../../assets/lexus-4.jfif'
+import car23 from '../../assets/lexus-5.jfif'
+import car24 from '../../assets/lexus-6.jfif'
+
+
+
 export function getCars() {
   if (cachedCars) {
     return Promise.resolve(cachedCars);
@@ -11,7 +38,7 @@ export function getCars() {
         {
           id: 1,
           title: "Toyota GR GX 2026",
-          url: "/toyota-1.jfif",
+          url: car1,
           mileage: "40,500",
           type: "Coupe",
           transmission: "Automatic",
@@ -26,7 +53,7 @@ export function getCars() {
         {
           id: 2,
           title: "Toyota Corolla GR 2023",
-          url: "/toyota-2.jfif",
+          url: car2,
           mileage: "68,205",
           type: "Hatchback",
           transmission: "Manual / Automatic",
@@ -41,7 +68,7 @@ export function getCars() {
         {
           id: 3,
           title: "Toyota Camry TRD 2018",
-          url: "/toyota-3.jfif",
+          url: car3,
           mileage: "11,740",
           type: "Sedan",
           transmission: "Automatic",
@@ -56,7 +83,7 @@ export function getCars() {
         {
           id: 4,
           title: "Toyota Supra GR 2020",
-          url: "/toyota-4.jfif",
+          url: car4,
           mileage: "22,702",
           type: "Coupe",
           transmission: "Automatic",
@@ -71,7 +98,7 @@ export function getCars() {
         {
           id: 5,
           title: "Toyota Highlander 2024",
-          url: "/toyota-5.jfif",
+          url: car5,
           mileage: "96,996",
           type: "SUV",
           transmission: "Automatic",
@@ -86,7 +113,7 @@ export function getCars() {
         {
           id: 6,
           title: "Toyota Tacoma 2016",
-          url: "/toyota-6.jfif",
+          url: car6,
           mileage: "98,403",
           type: "Truck",
           transmission: "Manual / Automatic",
@@ -101,7 +128,7 @@ export function getCars() {
         {
           id: 7,
           title: "Honda Prelude 2026",
-          url: "/honda-1.jfif",
+          url: car7,
           mileage: "90,000",
           type: "Coupe",
           transmission: "Automatic",
@@ -116,7 +143,7 @@ export function getCars() {
         {
           id: 8,
           title: "Honda Civic Type R 2016",
-          url: "/honda-2.jfif",
+          url: car8,
           mileage: "99,999",
           type: "Hatchback",
           transmission: "Manual",
@@ -131,7 +158,7 @@ export function getCars() {
         {
           id: 9,
           title: "Honda Prologue 2026",
-          url: "/honda-3.jfif",
+          url: car9,
           mileage: "48,000",
           type: "SUV",
           transmission: "Automatic",
@@ -146,7 +173,7 @@ export function getCars() {
         {
           id: 10,
           title: "Honda Accord 2018",
-          url: "/honda-4.jfif",
+          url: car10,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Manual / Automatic",
@@ -161,7 +188,7 @@ export function getCars() {
         {
           id: 11,
           title: "Honda Civic 2022",
-          url: "/honda-5.jfif",
+          url: car11,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Manual / Automatic",
@@ -176,7 +203,7 @@ export function getCars() {
         {
           id: 12,
           title: "Honda Civic Si 2023",
-          url: "/honda-6.jfif",
+          url: car12,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Manual",
@@ -191,7 +218,7 @@ export function getCars() {
         {
           id: 13,
           title: "Acura ILX 2022",
-          url: "/acura-1.jfif",
+          url: car13,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Automatic",
@@ -206,7 +233,7 @@ export function getCars() {
         {
           id: 14,
           title: "Acura Integra Type S 2025",
-          url: "/acura-2.png",
+          url: car14,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Manual",
@@ -221,7 +248,7 @@ export function getCars() {
         {
           id: 15,
           title: "Acura Integra 2024",
-          url: "/acura-3.jfif",
+          url: car15,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Manual / Automatic",
@@ -236,7 +263,7 @@ export function getCars() {
         {
           id: 16,
           title: "Acura NSX Type S 2022",
-          url: "/acura-4.jpg",
+          url: car16,
           mileage: "48,000",
           type: "Coupe",
           transmission: "Automatic",
@@ -251,7 +278,7 @@ export function getCars() {
         {
           id: 17,
           title: "Acura ADX 2026",
-          url: "/acura-5.jfif",
+          url: car17,
           mileage: "48,000",
           type: "SUV",
           transmission: "Automatic",
@@ -266,7 +293,7 @@ export function getCars() {
         {
           id: 18,
           title: "Acura MDX 2022",
-          url: "/acura-6.jfif",
+          url: car18,
           mileage: "48,000",
           type: "SUV",
           transmission: "Automatic",
@@ -281,7 +308,7 @@ export function getCars() {
         {
           id: 19,
           title: "Lexus IS 350 F Sport 2021",
-          url: "/lexus-1.jfif",
+          url: car19,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Automatic",
@@ -296,7 +323,7 @@ export function getCars() {
         {
           id: 20,
           title: "Lexus RX 350 2020",
-          url: "/lexus-2.jfif",
+          url: car20,
           mileage: "48,000",
           type: "SUV",
           transmission: "Automatic",
@@ -311,7 +338,7 @@ export function getCars() {
         {
           id: 21,
           title: "Lexus LFA 2012",
-          url: "/lexus-3.jfif",
+          url: car21,
           mileage: "48,000",
           type: "Coupe",
           transmission: "Automatic",
@@ -326,7 +353,7 @@ export function getCars() {
         {
           id: 22,
           title: "Lexus GX 2025",
-          url: "/lexus-4.jfif",
+          url: car22,
           mileage: "48,000",
           type: "SUV",
           transmission: "Automatic",
@@ -341,7 +368,7 @@ export function getCars() {
         {
           id: 23,
           title: "Lexus 2023 IS 350",
-          url: "/lexus-5.jfif",
+          url: car23,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Automatic",
@@ -356,7 +383,7 @@ export function getCars() {
         {
           id: 24,
           title: "Lexus IS 500 F Sport 2022",
-          url: "/lexus-6.jfif",
+          url: car24,
           mileage: "48,000",
           type: "Sedan",
           transmission: "Automatic",

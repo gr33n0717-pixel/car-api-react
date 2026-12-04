@@ -56,6 +56,11 @@ input {
   z-index: 1000;
 }
 
+.menu__btn:hover {
+  box-shadow: none;
+  scale: none;
+}
+
 .link__hover-effect {
   position: relative;
   color: #000000;
@@ -426,6 +431,11 @@ Car Card
   display: none;
   top: 40px;
   right: 40px;
+}
+
+.close__menu--car:hover {
+  box-shadow: none;
+  scale: none;
 }
 
 .menu__links {
