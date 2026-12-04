@@ -3,7 +3,13 @@ a {
 }
 
 .backdrop__img--full {
-  background-image: url(/backgound-car-anime.jpg);
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.774) 50%,
+      rgba(0, 0, 0, 0.774) 100%
+    ),
+    url(/backgound-car-anime.jpg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -223,8 +229,15 @@ Skeleton Loading
       white 100%
     ),
     linear-gradient(rgba(41, 25, 71, 0.83), rgba(41, 25, 71, 0.83)),
-    url(../../public/backgound-car-anime.jpg);
+    url(/backgound-car-anime.jpg);
   background-position: center top;
+}
+
+.back__btn--cars {
+  margin: 0 auto;
+  width: 50%;
+  margin-top: 26px;
+  font-size: 32px;
 }
 
 @keyframes fadeIn {

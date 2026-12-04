@@ -20,6 +20,12 @@ const FindCar = () => {
   const [carCount, setCarCount] = useState(0);
   const [carLoading, setCarLoading] = useState(!hasCachedCars);
   const navigate = useNavigate();
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   const handleReset = () => {
     setQuery("");
@@ -80,14 +86,16 @@ const FindCar = () => {
             </button>
           </div>
         )}
-        <div className="btn__container">
-          <button>
-            Back to top <FontAwesomeIcon icon={faArrowUp} />{" "}
+        {!isLoading && <div className="btn__container">
+          <button onClick={scrollToTop}>
+            Back to top{" "}
+            <FontAwesomeIcon icon={faArrowUp}  />{" "}
           </button>
           <button onClick={() => navigate("/findanime")}>
             To Anime <FontAwesomeIcon icon={faArrowRight} />
           </button>
-        </div>
+        </div>}
+        
       </section>
     </>
   );

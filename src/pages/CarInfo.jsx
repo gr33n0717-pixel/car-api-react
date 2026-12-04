@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import "../styles/CarInfo.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import Loading from "../components/Loading";
 
 const CarInfo = () => {
   const { id } = useParams();
@@ -26,9 +27,7 @@ const CarInfo = () => {
     loadCar();
   }, [id]);
 
-  if (loading) return <p>Loading...</p>;
-
-  if (!car) return <p>Car not found</p>;
+  if (loading) return <Loading message="Retrieving Car Info" />;
 
   return (
     <>

@@ -55,7 +55,8 @@ const FindAnime = () => {
           onLoadingChange={setAnimeLoading}
           showResults={animeCount}
         />
-      <button onClick={() => navigate('/findcar')}>Back to cars</button>
+        {!animeLoading &&  <button className="back__btn--cars" onClick={() => navigate('/findcar')}>Back to cars</button>}
+     
       </section>
     </>
   );

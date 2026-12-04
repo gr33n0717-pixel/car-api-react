@@ -175,6 +175,7 @@
   .car__info--container {
     flex-direction: column;
     margin: 0 auto;
+    height: 600px;
   }
 
   .car__poster--img {
@@ -196,6 +197,10 @@
 
   .recommended__cars--list a:nth-last-child(-n + 2) {
     display: none;
+  }
+
+  .car__info--content ul {
+    margin: 0 auto;
   }
 }
 
