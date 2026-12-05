@@ -6,6 +6,7 @@ import {
   faMagnifyingGlass,
 } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
+import buildingImg from '../../assets/building.png'
 
 const Layout = () => {
   const [loading, setLoading] = useState(false);
@@ -52,7 +53,7 @@ const Layout = () => {
               )}
             </button>
           </form>
-          <img className="building__img" src="/building.png" alt="building" />
+          <img className="building__img" src={buildingImg} alt="building" />
         </div>
       </div>
     </section>
