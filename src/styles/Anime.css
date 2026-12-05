@@ -9,7 +9,7 @@ a {
       rgba(0, 0, 0, 0.774) 50%,
       rgba(0, 0, 0, 0.774) 100%
     ),
-    url(/backgound-car-anime.jpg);
+    url(../../assets/background-car-anime.jpg);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

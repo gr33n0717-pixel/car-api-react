@@ -7,8 +7,23 @@ export const AnimeData = ({
   onResults,
   onLoadingChange,
   showResults,
+  filter,
 }) => {
   const [getAnime, setGetAnime] = useState([]);
+
+  const sortedAnime = [...getAnime].sort((a, b) => {
+    const dateA = a.attributes.startDate;
+    const dateB = b.attributes.startDate;
+
+    if (!dateA) return 1;
+    if (!dateB) return -1;
+
+    if (filter === "NEWEST__TO__OLDEST")
+      return new Date(dateB) - new Date(dateA);
+    if (filter === "OLDEST__TO__NEWEST")
+      return new Date(dateA) - new Date(dateB);
+    return 0;
+  });
 
   async function fetchAnime() {
     onResults(null);
@@ -43,7 +58,7 @@ export const AnimeData = ({
     <>
       {showResults && (
         <div className="anime__container">
-          {getAnime.map((anime) => (
+          {sortedAnime.map((anime) => (
             <Link to={`/anime/${anime.id}`} key={anime.id}>
               <div className="anime__card">
                 <img src={anime.attributes.posterImage.medium} />
