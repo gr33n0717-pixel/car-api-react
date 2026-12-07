@@ -86,16 +86,18 @@ const FindCar = () => {
             </button>
           </div>
         )}
-        {!isLoading && <div className="btn__container">
-          <button onClick={scrollToTop}>
-            Back to top{" "}
-            <FontAwesomeIcon icon={faArrowUp}  />{" "}
-          </button>
-          <button onClick={() => navigate("/findanime")}>
-            To Anime <FontAwesomeIcon icon={faArrowRight} />
-          </button>
-        </div>}
-        
+        {!isLoading && (
+          <div className="btn__container">
+            {showCars && (
+              <button onClick={scrollToTop}>
+                Back to top <FontAwesomeIcon icon={faArrowUp} />
+              </button>
+            )}
+            <button onClick={() => navigate("/findanime")}>
+              To Anime <FontAwesomeIcon icon={faArrowRight} />
+            </button>
+          </div>
+        )}
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import notfound from "../../assets/notfound.svg";
 
 export const AnimeData = ({
   animeQuery,
@@ -8,6 +9,7 @@ export const AnimeData = ({
   onLoadingChange,
   showResults,
   filter,
+  onReset,
 }) => {
   const [getAnime, setGetAnime] = useState([]);
 
@@ -34,7 +36,8 @@ export const AnimeData = ({
     try {
       const [response] = await Promise.all([
         axios.get("https://kitsu.io/api/edge/anime", {
-          params: { "filter[text]": animeQuery },
+          params: { "filter[text]": animeQuery, "page[limit]": 12 },
+
           timeout: 8000,
         }),
         minWait(2000),
@@ -56,7 +59,7 @@ export const AnimeData = ({
 
   return (
     <>
-      {showResults && (
+      {showResults > 0 && (
         <div className="anime__container">
           {sortedAnime.map((anime) => (
             <Link to={`/anime/${anime.id}`} key={anime.id}>
@@ -70,6 +73,18 @@ export const AnimeData = ({
               </div>
             </Link>
           ))}
+        </div>
+      )}
+      {showResults === 0 && (
+        <div id="invalid__search" className="not__found">
+          <img src={notfound} alt="not__found--img" />
+          <h2 className="loading__text">No results found</h2>
+          <h3 className="loading__text-sub">
+            Click below to reset, or search for another anime
+          </h3>
+          <button className="reset__btn" onClick={onReset}>
+            Reset Search
+          </button>
         </div>
       )}
     </>

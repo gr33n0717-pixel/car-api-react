@@ -25,6 +25,7 @@
   aspect-ratio: 16/9;
   margin: 2rem 0 0 2rem;
   width: 50%;
+  padding: 30px;
 }
 
 .car__poster--img img {
@@ -49,6 +50,10 @@
 
 .car__info--content ul {
   text-align: start;
+}
+
+.not__found--text {
+  margin-top: 10rem;
 }
 
 .back__cars {
@@ -108,35 +113,59 @@
 }
 /* Skeleton loading */
 
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #9a9a9a;
+  border-radius: 8px;
+}
+
 .skeleton__img {
-  min-height: 300px;
-  margin: 18px 0px;
-}
-
-.skeleton__title {
-  height: 28px;
-  width: 50%;
-  margin: 18px 0px;
-}
-
-.skeleton__line {
-  height: 24px;
-  width: 30%;
-  margin: 18px 0px;
-}
-
-.skeleton__text {
-  height: 120px;
   width: 100%;
-  margin: 18px 0px;
+  aspect-ratio: 16 / 9;
 }
 
-.skeleton__recommended--text {
-  width: 200px;
-  height: 25px;
-  margin-bottom: 1rem;
-  margin-top: 1rem;
+.skeleton__price {
+  width: 220px;
+  max-width: 100%;
+  height: 28px;
+  margin-bottom: 16px;
 }
+.skeleton__line {
+  width: 200px;
+  max-width: 100%;
+  height: 14px;
+  margin-bottom: 10px;
+}
+
+.skeleton__rec {
+  width: 280px;
+  aspect-ratio: 16 / 9;
+  border-radius: 50px;
+  flex-shrink: 0;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: sweep 1.2s infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ----- @MEDIA QUERIES ------ */
 
 @media (max-width: 1200px) {
   .car__main {
@@ -159,6 +188,7 @@
     max-width: 50%;
     margin: 2rem;
     text-align: center;
+    
   }
 
   .car__info--content {
@@ -202,15 +232,19 @@
   .car__info--content ul {
     margin: 0 auto;
   }
+
+  .skeleton__rec {
+    width: 100%;
+  }
+  .recommended__cars--list .skeleton__rec:nth-last-child(-n + 2) {
+    display: none;
+  }
 }
 
 @media (max-width: 486px) {
-  .back__cars, .recommended__title {
+  .back__cars,
+  .recommended__title {
     font-size: 20px;
-  }
-
-  .recommended__cars--list {
-    /* display: none; */
   }
 
   .car__info--container {
@@ -222,7 +256,6 @@
   .car__info--content li {
     font-size: 16px;
   }
-
 
   .car__nav {
     display: none;

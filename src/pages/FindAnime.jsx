@@ -71,6 +71,7 @@ const FindAnime = () => {
           onLoadingChange={setAnimeLoading}
           showResults={animeCount}
           filter={filter}
+          onReset={handleReset}
         />
         {!animeLoading && (
           <button

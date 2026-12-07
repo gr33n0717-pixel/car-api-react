@@ -21,36 +21,34 @@ const Cars = ({
 
   useEffect(() => {
     async function fetchCars() {
-      const isCached = hasCachedCars();
-
-      if (!isCached) {
-        onLoadingChange(true);
-      }
+      onLoadingChange(true);
+      setCars([]);
 
       try {
-        const data = await getCars();
+        const data = await getCars(query);
+        await new Promise((resolve) => setTimeout(resolve, 3000));
         setCars(data);
       } catch (error) {
         console.error(error);
       } finally {
-        if (!isCached) {
-          onLoadingChange(false);
-        }
+        onLoadingChange(false);
       }
     }
 
     fetchCars();
-  }, []);
+  }, [query, onLoadingChange]);
 
   const filteredCars = cars.filter((car) => {
-    const matchesTitle = car.title.toLowerCase().includes(query.toLowerCase());
     const matchesPrice =
       priceRange === ""
         ? true
         : car.price >= priceRanges[priceRange][0] &&
           car.price <= priceRanges[priceRange][1];
-    return matchesTitle && matchesPrice;
+
+    return matchesPrice;
   });
+
+
   useEffect(() => {
     onResults(filteredCars.length);
   }, [query, priceRange, filteredCars.length, onResults]);
