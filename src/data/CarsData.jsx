@@ -60,7 +60,7 @@ export async function getCars(query = "") {
   }
 
   const response = await fetch(
-    `http://localhost:5000/api/cars?${params.toString()}`,
+    `https://car-api-react-backend-22eqhpy12-gr33n0717-6212s-projects.vercel.app/api/cars?${params.toString()}`,
   );
 
   if (!response.ok) {
@@ -81,8 +81,6 @@ export async function getCars(query = "") {
     )
     .map(mapCar);
 
-
-
   cachedCars.set(cacheKey, cars);
 
   return cars;
@@ -90,7 +88,9 @@ export async function getCars(query = "") {
 
 // Individual car lookup
 export async function getCarByVin(vin) {
-  const response = await fetch(`http://localhost:5000/api/cars/${vin}`);
+  const response = await fetch(
+    `https://car-api-react-backend-22eqhpy12-gr33n0717-6212s-projects.vercel.app/api/cars/${vin}`,
+  );
 
   if (!response.ok) {
     throw new Error("Unable to retrieve car details.");
